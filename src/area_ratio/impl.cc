@@ -1,0 +1,34 @@
+#include "impls.h"
+
+
+float compute_area_ratio(const std::vector<cv::Point>& contour) {
+    /**
+     * 要求：
+     *      计算输入的轮廓的面积与它的最小外接矩形面积的比例。自行查找
+     * 获得轮廓面积的函数。这个量可以用来判断一个轮廓到底有多靠近一个矩形。
+     * 
+     * 提示：
+     * 无。
+     * 
+     * 通过条件:
+     * 运行测试点，通过即可。
+     */
+    
+    // 若轮廓为空，直接返回 0
+    if (contour.empty()) return 0.f;
+
+    // 1. 计算轮廓面积
+    double contour_area = cv::contourArea(contour);
+
+    // 2. 获取外接矩形
+    cv::RotatedRect minbox = cv::minAreaRect(contour);
+    double rect_area = static_cast<double>(minbox.size.width * minbox.size.height);
+
+    // 3. 防止除零
+    if (rect_area <= 0.0) return 0.f;
+
+    // 4. 返回比例
+    return static_cast<float>(contour_area / rect_area);
+}
+
+    
